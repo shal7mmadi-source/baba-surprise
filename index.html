@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="ar-AE" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f6f8" />
+  <title>مفاجأة عيد ميلاد محمد 🎁</title>
+
+  <style>
+    :root{
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Naskh Arabic", "Noto Kufi Arabic", Tahoma, sans-serif;
+    }
+    body { margin: 0; background: #f6f6f8; color: #111; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 20px; }
+    .card { background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.07); }
+    .pill { display:inline-block; padding: 6px 10px; border-radius: 999px; background:#efeff6; font-size: 12px; color:#222; }
+    h1 { margin: 10px 0 8px; font-size: 24px; }
+    h2 { margin: 10px 0 8px; font-size: 18px; }
+    p { margin: 0 0 14px; color: #444; line-height: 1.8; }
+    .hidden { display: none; }
+
+    /* Player */
+    .player {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 12px 0 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid #e6e6ee;
+    }
+    .playerLeft { display:flex; gap:10px; align-items:center; flex-wrap: wrap; }
+    .playerTitle { font-weight: 900; font-size: 13px; color:#111; }
+    .playerHint { font-size: 12px; color:#555; }
+    .playerBtn {
+      padding: 10px 12px; border-radius: 12px; border:0;
+      font-weight: 900; cursor:pointer; background:#111; color:#fff;
+      touch-action: manipulation;
+    }
+    .playerBtn.secondary { background:#efeff6; color:#111; }
+    .player input[type="range"] { width: 140px; }
+
+    /* Page 1 */
+    .center { display:flex; flex-direction: column; align-items:center; text-align:center; gap: 12px; padding: 8px 0 6px; }
+    .gift {
+      width: 190px; height: 190px; border-radius: 26px;
+      display:flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg, #111, #2c2c2c);
+      cursor: pointer; user-select:none;
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      transform: translateY(0);
+      transition: transform .12s ease, box-shadow .12s ease;
+      position: relative; overflow: hidden;
+      touch-action: manipulation;
+    }
+    .gift:hover { transform: translateY(-2px); box-shadow: 0 22px 50px rgba(0,0,0,.22); }
+    .gift:active { transform: translateY(1px) scale(.99); }
+    .gift .emoji { font-size: 76px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.25)); }
+    .gift .sparkle {
+      position:absolute; inset:-40px; opacity:.28;
+      background: radial-gradient(circle at 30% 30%, #fff, transparent 35%),
+                  radial-gradient(circle at 70% 50%, #fff, transparent 38%),
+                  radial-gradient(circle at 45% 80%, #fff, transparent 40%);
+      animation: shimmer 2.6s infinite linear;
+    }
+    @keyframes shimmer { from { transform: translateX(-12px) rotate(0deg); } to { transform: translateX(12px) rotate(12deg); } }
+
+    /* Page 2 */
+    .row { display:flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items:center; }
+    .row.between { justify-content: space-between; }
+    .counter { font-size: 12px; color: #333; background:#efeff6; padding: 6px 10px; border-radius: 999px; }
+    .grid { display: grid; gap: 10px; margin: 14px 0; }
+    .sectionTitle { margin: 18px 0 8px; font-weight: 950; color:#111; }
+    label.opt {
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px; border:1px solid #e6e6ee; border-radius: 14px;
+      cursor: pointer; background:#fff;
+      touch-action: manipulation;
+    }
+    label.opt:hover { border-color:#cfcfe6; background:#fafafe; }
+    input[type="checkbox"] { margin-top: 4px; width: 20px; height: 20px; }
+    .service { font-weight: 900; }
+    .meta { color:#555; font-size: 13px; margin-top: 2px; }
+    textarea {
+      width: 100%; padding: 12px; border:1px solid #e6e6ee; border-radius: 12px; font-size: 14px;
+      min-height: 95px; resize: vertical;
+    }
+    button { padding: 12px 14px; border: 0; border-radius: 12px; font-weight: 950; cursor: pointer; touch-action: manipulation; }
+    .primary { background:#111; color:#fff; }
+    .ghost { background:#efeff6; color:#111; }
+    .small { font-size: 12px; color: #666; margin-top: 10px; }
+
+    /* Page 3 */
+    .hint { background:#fafafe; border:1px dashed #d8d8ee; border-radius: 14px; padding: 12px; color:#333; }
+    .memeGrid { display:grid; gap:12px; margin-top: 12px; }
+    .meme { border: 1px solid #e6e6ee; border-radius: 16px; overflow:hidden; background:#fff; }
+    .memeTop, .memeBottom { font-weight: 950; padding: 12px 14px; font-size: 15px; }
+    .memeTop { background:#f7f7fb; }
+    .memeImg {
+      display:flex; align-items:center; justify-content:center;
+      min-height: 180px;
+      background: linear-gradient(135deg, #e6f0ff, #ffe3f2);
+      font-size: 60px;
+      padding: 10px;
+      text-align:center;
+    }
+    .memeBottom { background:#fff; color:#333; }
+    .navRow { display:flex; gap:10px; flex-wrap: wrap; margin-top: 12px; }
+
+    /* Phone tweaks */
+    @media (max-width: 480px){
+      .wrap { padding: 14px; }
+      h1 { font-size: 22px; }
+      .player input[type="range"] { width: 110px; }
+      .gift { width: 170px; height: 170px; }
+      .memeImg { min-height: 160px; font-size: 54px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="pill">🎁 هدية عيد ميلاد محمد</span>
+
+      <!-- MUSIC PLAYER -->
+      <div class="player">
+        <div class="playerLeft">
+          <button type="button" class="playerBtn" id="musicToggle">▶ شغّل الموسيقى</button>
+          <button type="button" class="playerBtn secondary" id="musicRestart">↺ من يديد</button>
+          <div>
+            <div class="playerTitle">أجواء عيد الميلاد</div>
+            <div class="playerHint">اضغط تشغيل مرة (التلفون يمنع التشغيل التلقائي)</div>
+          </div>
+        </div>
+
+        <div class="playerLeft">
+          <label class="playerHint" for="musicVol">الصوت</label>
+          <input id="musicVol" type="range" min="0" max="1" step="0.01" value="0.55" />
+        </div>
+      </div>
+
+      <!-- ضع ملف الصوت في نفس مجلد index.html ثم عدّل الاسم هنا -->
+      <audio id="bgMusic" preload="auto" loop>
+        <source src="birthday-music.mp3" type="audio/mpeg" />
+      </audio>
+
+      <!-- PAGE 1 -->
+      <section id="pageSurprise">
+        <div class="center">
+          <h1>كل عام وانت بخير يا بوي محمد 🎉</h1>
+          <p>
+            اليوم يومك يا بوي 💙 أبو القهوة والكرة والجيتور 😄
+            شكرًا على تعبك ويانا، وعلى حبك ووقفاتك. الله يخليك لنا.
+          </p>
+
+          <h2>اضغط على الهدية… بس لا تتهرب 😄👇</h2>
+          <p>افتحها واختار تدليعك لعيد ميلادك ✨</p>
+
+          <div class="gift" id="giftBox" role="button" aria-label="Open gift">
+            <div class="sparkle"></div>
+            <div class="emoji">🎁</div>
+          </div>
+
+          <p class="small">تنبيه: ممكن يزيد المزاج + القهوة + تحليل المباراة 😂☕⚽</p>
+        </div>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section id="pageChoose" class="hidden">
+        <h1>اختار ٣ أشياء بالكثير ✅</h1>
+        <p>اختار اللي تبيه (حدّك <b>3</b>). عقب اضغط <b>تم</b> عشان يوصلني اختيارك 💌</p>
+
+        <div class="row between">
+          <span class="counter" id="pickCounter">0 / 3</span>
+          <button type="button" class="ghost" id="backToSurprise">رجوع</button>
+        </div>
+
+        <form id="choiceForm">
+          <div class="sectionTitle">قهوة ☕</div>
+          <div class="grid">
+            <label class="opt">
+              <input type="checkbox" name="treat" value="قهوة من مكانك المفضل + حلى">
+              <div><div class="service">قهوة من مكانك المفضل + حلى</div><div class="meta">أنت تختار المكان</div></div>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" name="treat" value="جلسة قهوة رايقة (أنا أظبطها لك)">
+              <div><div class="service">جلسة قهوة رايقة</div><div class="meta">أنا أظبطها لك</div></div>
+            </label>
+          </div>
+
+          <div class="sectionTitle">كرة ⚽</div>
+          <div class="grid">
+            <label class="opt">
+              <input type="checkbox" name="treat" value="مباراة + سناك (في البيت ولا كوفي)">
+              <div><div class="service">مباراة + سناك</div><div class="meta">في البيت ولا كوفي — أنت تقرر</div></div>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" name="treat" value="هدية كروية (اللي تباه)">
+              <div><div class="service">هدية كروية</div><div class="meta">تيشيرت / كاب / أي شي تحبه</div></div>
+            </label>
+          </div>
+
+          <div class="sectionTitle">السيارة (Jetour) 🚗</div>
+          <div class="grid">
+            <label class="opt">
+              <input type="checkbox" name="treat" value="غسيل وتلميع للجيتور (VIP)">
+              <div><div class="service">غسيل وتلميع للجيتور (VIP)</div><div class="meta">تطلع تلمع مثل يوم طلعتها 😎</div></div>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" name="treat" value="إكسسوارات للسيارة (على ذوقك)">
+              <div><div class="service">إكسسوارات للسيارة</div><div class="meta">على ذوقك</div></div>
+            </label>
+          </div>
+
+          <div class="sectionTitle">تدلـيع عام ✨</div>
+          <div class="grid">
+            <label class="opt">
+              <input type="checkbox" name="treat" value="عشاء في مطعمك المفضل">
+              <div><div class="service">عشاء في مطعمك المفضل</div><div class="meta">أنت تختار المكان</div></div>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" name="treat" value="يوم كامل بدون أي شغل ولا مسؤوليات">
+              <div><div class="service">يوم كامل بدون شغل ولا مسؤوليات</div><div class="meta">لا مهام.. لا صداع.. بس راحة</div></div>
+            </label>
+
+            <label class="opt">
+              <input type="checkbox" name="treat" value="فاجئني (انت قرر)">
+              <div><div class="service">فاجئني 😄</div><div class="meta">انت قرر الأفضل</div></div>
+            </label>
+          </div>
+
+          <div style="margin-top:10px;">
+            <textarea id="notes" placeholder="ملاحظات؟ (الوقت اللي يناسبك، نوع القهوة، الفريق، المكان… إلخ)"></textarea>
+          </div>
+
+          <div class="row" style="margin-top:12px;">
+            <button type="submit" class="primary">تم</button>
+            <button type="button" id="nextBtn" class="ghost">التالي</button>
+            <button type="button" id="copyBtn" class="ghost">نسخ الرسالة</button>
+          </div>
+
+          <p class="small">إذا ما فتح واتساب، انسخ الرسالة وارسِلها لي.</p>
+        </form>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section id="pageMessage" class="hidden">
+        <h1>آخر شي… 💙</h1>
+
+        <div class="hint">
+          <strong>إلى بوي محمد 💙</strong><br><br>
+          أنا ما أقولها دايم، بس انت سندي وقدوتي وأمانّي.<br>
+          الله يطوّل بعمرك ويخليك لنا يا رب.<br><br>
+          كل عام وانت بخير… أحبك وايد ❤️‍🔥
+        </div>
+
+        <div class="hint" id="summaryHint" style="margin-top:12px;">
+          اختياراتك بتطلع هني 😄
+        </div>
+
+        <!-- Memes -->
+        <div class="memeGrid">
+          <div class="meme" aria-label="meme">
+            <div class="memeTop">محمد قبل القهوة</div>
+            <div class="memeImg">😐</div>
+            <div class="memeBottom">محمد عقب أول رشفة ☕🔥</div>
+          </div>
+
+          <div class="meme" aria-label="meme">
+            <div class="memeTop">يوم تبدأ المباراة</div>
+            <div class="memeImg">🤫⚽</div>
+            <div class="memeBottom">الكل يعرف… لا حد يتكلم الحين 😄</div>
+          </div>
+
+          <div class="meme" aria-label="meme">
+            <div class="memeTop">الجيتور عقب الغسيل</div>
+            <div class="memeImg">✨🚗✨</div>
+            <div class="memeBottom">محمد: ما شاء الله… تلمع 😎</div>
+          </div>
+
+          <div class="meme" aria-label="meme">
+            <div class="memeTop">يوم يقول: "ما أبي شي"</div>
+            <div class="memeImg">😌</div>
+            <div class="memeBottom">ونحن: اختار ٣ أشياء بس ✅😂</div>
+          </div>
+        </div>
+
+        <div class="navRow">
+          <button type="button" class="ghost" id="backToChoose">رجوع للاختيارات</button>
+          <button type="button" class="primary" id="sendAgain">ارسل الاختيارات مرة ثانية</button>
+        </div>
+
+        <p class="small">إذا ما فتح واتساب قبل، اضغط “ارسل الاختيارات مرة ثانية”.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /**************
+     * CONFIG — where YOU receive the results
+     **************/
+    // رقم واتساب بصيغة دولية بدون + وبدون مسافات. مثال الإمارات: 9715XXXXXXXX
+    const WHATSAPP_TO = ""; // حطي رقمج/رقمك هنا مثل: "971501234567"
+    const EMAIL_TO = "";    // أو حطي الإيميل
+
+    /**************
+     * Pages
+     **************/
+    const pageSurprise = document.getElementById("pageSurprise");
+    const pageChoose = document.getElementById("pageChoose");
+    const pageMessage = document.getElementById("pageMessage");
+
+    function show(page) {
+      [pageSurprise, pageChoose, pageMessage].forEach(p => p.classList.add("hidden"));
+      page.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("giftBox").addEventListener("click", () => show(pageChoose));
+    document.getElementById("backToSurprise").addEventListener("click", () => show(pageSurprise));
+    document.getElementById("nextBtn").addEventListener("click", () => { updateSummary(); show(pageMessage); });
+    document.getElementById("backToChoose").addEventListener("click", () => show(pageChoose));
+
+    /**************
+     * Max 3 selections
+     **************/
+    const checkboxes = Array.from(document.querySelectorAll('input[name="treat"]'));
+    const counter = document.getElementById("pickCounter");
+
+    function updateCounterAndLimit() {
+      const selected = checkboxes.filter(cb => cb.checked);
+      counter.textContent = `${selected.length} / 3`;
+
+      if (selected.length >= 3) checkboxes.forEach(cb => { if (!cb.checked) cb.disabled = true; });
+      else checkboxes.forEach(cb => cb.disabled = false);
+    }
+    checkboxes.forEach(cb => cb.addEventListener("change", updateCounterAndLimit));
+    updateCounterAndLimit();
+
+    /**************
+     * Build message + send
+     **************/
+    function getSelected() {
+      return checkboxes.filter(cb => cb.checked).map(cb => cb.value);
+    }
+
+    function buildMessage() {
+      const picks = getSelected();
+      const notes = document.getElementById("notes").value.trim();
+
+      const lines = [];
+      lines.push("🎁 مفاجأة عيد ميلاد محمد — اختياراته");
+      lines.push("");
+      lines.push("الاختيارات (" + picks.length + " / 3):");
+      picks.forEach(p => lines.push("• " + p));
+      if (notes) lines.push("", "ملاحظات:", notes);
+      lines.push("", "— مرسلة من رابط المفاجأة 💙");
+      return lines.join("\n");
+    }
+
+    function openWhatsApp(message) {
+      const url = "https://wa.me/" + encodeURIComponent(WHATSAPP_TO) + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
+    function openEmail(message) {
+      const subject = "مفاجأة عيد ميلاد محمد — اختيارات";
+      const url = "mailto:" + encodeURIComponent(EMAIL_TO) +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(message);
+      window.location.href = url;
+    }
+
+    function sendResults() {
+      const picks = getSelected();
+      if (picks.length === 0) {
+        alert("اختار شي واحد على الأقل 🙂 (حدّك ٣)");
+        return;
+      }
+
+      const message = buildMessage();
+      alert("تم حفظ اختياراتك 💙 جهّز عمرك للاحتفال!");
+
+      if (WHATSAPP_TO) openWhatsApp(message);
+      else if (EMAIL_TO) openEmail(message);
+      else navigator.clipboard.writeText(message);
+    }
+
+    document.getElementById("choiceForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      sendResults();
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const picks = getSelected();
+      if (picks.length === 0) return alert("اختار شي واحد على الأقل أولًا 🙂");
+      await navigator.clipboard.writeText(buildMessage());
+      alert("تم النسخ ✅");
+    });
+
+    document.getElementById("sendAgain").addEventListener("click", sendResults);
+
+    function updateSummary() {
+      const picks = getSelected();
+      const hint = document.getElementById("summaryHint");
+      if (picks.length === 0) hint.textContent = "ما اخترت شي للحين 😄 ارجع واختار لين ٣ خيارات!";
+      else hint.textContent = "تم حفظ: " + picks.join(" + ") + " 💙";
+    }
+
+    /**************
+     * Music
+     **************/
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicRestart = document.getElementById("musicRestart");
+    const musicVol = document.getElementById("musicVol");
+
+    const savedVol = localStorage.getItem("mohammedBgVol");
+    if (savedVol !== null) { bgMusic.volume = parseFloat(savedVol); musicVol.value = savedVol; }
+    else bgMusic.volume = 0.55;
+
+    function updateMusicButton(isPlaying) {
+      musicToggle.textContent = isPlaying ? "⏸ وقف مؤقت" : "▶ شغّل الموسيقى";
+    }
+    updateMusicButton(false);
+
+    async function tryPlay(silent=false) {
+      try {
+        await bgMusic.play();
+        updateMusicButton(true);
+        localStorage.setItem("mohammedBgPaused", "false");
+      } catch (e) {
+        updateMusicButton(false);
+        localStorage.setItem("mohammedBgPaused", "true");
+        if (!silent) alert("اضغط تشغيل عشان تبدأ الموسيقى 🎵 (التلفون يمنع التشغيل التلقائي)");
+      }
+    }
+
+    musicToggle.addEventListener("click", async () => {
+      if (bgMusic.paused) await tryPlay(false);
+      else {
+        bgMusic.pause();
+        updateMusicButton(false);
+        localStorage.setItem("mohammedBgPaused", "true");
+      }
+    });
+
+    musicRestart.addEventListener("click", async () => {
+      bgMusic.currentTime = 0;
+      await tryPlay(true);
+    });
+
+    musicVol.addEventListener("input", () => {
+      bgMusic.volume = parseFloat(musicVol.value);
+      localStorage.setItem("mohammedBgVol", String(bgMusic.volume));
+    });
+
+    // soft start on first interaction
+    document.getElementById("giftBox").addEventListener("click", () => {
+      if (bgMusic.paused) tryPlay(true);
+    });
+  </script>
+</body>
+</html>
